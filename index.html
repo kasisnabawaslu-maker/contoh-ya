@@ -51,30 +51,57 @@
             background: #94a3b8;
         }
         /* Print Styles */
-        @media print {
-            body {
-                background-color: white !important;
-                color: black !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            .main-content {
-                margin-left: 0 !important;
-                padding: 0 !important;
-            }
-            .print-card {
-                border: 1px solid #cbd5e1 !important;
-                box-shadow: none !important;
-                break-inside: avoid;
-            }
-        }
-        .print-only {
-            display: none;
-        }
+       <style>
+  .print-only {
+    display: none !important;
+  }
+
+  @media print {
+    .print-only {
+      display: block !important;
+    }
+    .print-only .kop-row {
+      display: flex !important;
+      align-items: center !important;
+      gap: 16px !important;
+    }
+    .print-only .kop-logo {
+      width: 64px !important;
+      height: 64px !important;
+      object-fit: contain !important;
+      flex-shrink: 0 !important;
+    }
+    .print-only .kop-spacer {
+      width: 64px !important;
+      flex-shrink: 0 !important;
+    }
+    .print-only .kop-text {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      text-align: center !important;
+    }
+    .print-only .kop-line-1 {
+      font-size: 9.5pt !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+    }
+    .print-only .kop-line-2 {
+      font-size: 9pt !important;
+      line-height: 1.25 !important;
+      white-space: nowrap !important;
+    }
+    .print-only .kop-school {
+      font-size: 13pt !important;
+      line-height: 1.2 !important;
+      white-space: nowrap !important;
+    }
+    .print-only .kop-address {
+      font-size: 7.5pt !important;
+      line-height: 1.3 !important;
+      white-space: nowrap !important;
+    }
+  }
+</style>
         /* Smooth fade transition for views */
         .view-section {
             animation: fadeIn 0.25s ease-out;
@@ -172,25 +199,40 @@
         <main class="main-content flex-1 lg:ml-72 pb-24 lg:pb-10">
             
             <!-- Official Print Header (Only visible when printing) -->
-            <div class="print-only p-6 border-b-2 border-slate-900 mb-6">
-                <div class="flex items-center gap-4">
-                    <img src="logosekolah.png" alt="Logo SMAN 1 Mendo Barat" class="w-20 h-20 object-contain shrink-0" />
-                    <div class="flex-1 min-w-0 text-center">
-      <p class="text-[13px] font-bold uppercase tracking-wide text-slate-900 whitespace-nowrap">
+            <div class="print-only p-6 mb-6">
+  <div class="kop-row border-b-4 border-double border-slate-900 pb-3 flex items-center gap-4">
+    <img
+      src="logosekolah.png"
+      alt="Logo SMA Negeri 1 Mendo Barat"
+      class="kop-logo w-16 h-16 object-contain shrink-0"
+    />
+    <div class="kop-text flex-1 min-w-0 text-center">
+      <p class="kop-line-1 text-[13px] font-bold uppercase tracking-wide text-slate-900 whitespace-nowrap">
         PEMERINTAH PROVINSI KEPULAUAN BANGKA BELITUNG
       </p>
-      <p class="text-[12px] font-semibold uppercase tracking-wide text-slate-800 whitespace-nowrap mt-0.5">
+      <p class="kop-line-2 text-[12px] font-semibold uppercase tracking-wide text-slate-800 whitespace-nowrap mt-0.5">
         DINAS PENDIDIKAN
       </p>
-      <h2 class="text-[18px] font-extrabold uppercase tracking-tight text-slate-900 whitespace-nowrap mt-0.5">
+      <h2 class="kop-school text-[18px] font-extrabold uppercase tracking-tight text-slate-900 whitespace-nowrap mt-0.5">
         SMA NEGERI 1 MENDO BARAT
       </h2>
-      <p class="text-[10px] text-slate-600 whitespace-nowrap mt-1">
+      <p class="kop-address text-[10px] text-slate-600 whitespace-nowrap mt-1">
         Alamat: Jalan Pahlawan XII Petaling, Kecamatan Mendo Barat, Kabupaten Bangka, Provinsi Kepulauan Bangka Belitung
       </p>
     </div>
-    <div class="w-16 shrink-0"></div>
+    <div class="kop-spacer w-16 shrink-0"></div>
   </div>
+
+  <!-- Judul Dokumen di bawah garis kop, di atas tabel -->
+  <div class="text-center mt-5">
+    <h3 class="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900">
+      Laporan Guru Wali
+    </h3>
+    <p class="text-xs sm:text-sm font-semibold text-slate-700 mt-0.5">
+      Tahun Pelajaran 2026/2027
+    </p>
+  </div>
+</div>
 
   <!-- Judul Dokumen di bawah garis kop, di atas tabel -->
   <div class="text-center mt-5">
